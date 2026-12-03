@@ -36,6 +36,10 @@ fn num_squares_of_size(rows: &Vec<Vec<u8>>, size: usize) -> u32 {
 
     while size + offset_x <= rows[0].len() {
         while size + offset_y <= rows.len() {
+            if rows[offset_y][offset_x] == 0 {
+                offset_y += 1;
+                continue;
+            }
             let count = rows[offset_y][offset_x] + rows[offset_y + size - 1][offset_x]
                 + rows[offset_y][offset_x + size - 1] + rows[offset_y + size - 1][offset_x + size - 1];
             if count == 4 { num_squares += 1 }
@@ -56,6 +60,10 @@ fn num_rotated_squares_of_size(rows: &Vec<Vec<u8>>, size: usize) -> u32 {
 
     while offset_x < rows[0].len() {
         while size + offset_y <= rows.len() {
+            if rows[offset_y][offset_x] == 0 {
+                offset_y += 1;
+                continue;
+            }
             let edges = find_all_edges(Point(offset_x, offset_y), Point(rows[0].len(), rows.len()), size);
             for edge in edges {
                 let Point(x0, y0) = edge.0;
