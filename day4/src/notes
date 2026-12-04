@@ -1,0 +1,18 @@
+replace ? only with existing colors
+
+rgbrgbrgbr a[1..] == a[..len-1] ?
+ rgbrgbrgb
+
+rgbrgbrgbr
+  rgbrgbrg
+
+rgbrgbrgbr
+   rgbrgbr
+
+a??b
+  a?
+
+resolution=a??b, index=2
+
+(0,a) -> resolution=a?ab
+(1,b) ->
