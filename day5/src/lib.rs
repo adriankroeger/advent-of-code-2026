@@ -38,10 +38,10 @@ fn parse(buttons_str: &str) -> Vec<Button> {
                     i
                 })
                 .collect();
-            buttons.push(Replace(*nums.get(0).unwrap(), *nums.get(1).unwrap()));
-        } else if let Some(_) = capture.name("octal") {
+            buttons.push(Replace(*nums.first().unwrap(), *nums.get(1).unwrap()));
+        } else if capture.name("octal").is_some() {
             buttons.push(Octal);
-        } else if let Some(_) = capture.name("backspace") {
+        } else if capture.name("backspace").is_some() {
             buttons.push(Backspace);
         }
     }

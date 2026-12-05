@@ -9,7 +9,7 @@ pub fn solve(barcodes: Vec<String>) -> usize {
     barcodes.iter().map(|s| solve_one(s.to_string())).sum()
 }
 
-fn find_pattern(barcode: &String) -> &str {
+fn find_pattern(barcode: &str) -> &str {
     let len = barcode.len();
     for i in 1..len {
         if !check_equality_with_wildcard(&barcode[i..], &barcode[..len - i]) {
@@ -21,7 +21,7 @@ fn find_pattern(barcode: &String) -> &str {
         }
     }
 
-    return &barcode;
+    barcode
 }
 
 fn check_equality_with_wildcard(left: &str, right: &str) -> bool {
@@ -37,7 +37,7 @@ fn check_equality_with_wildcard(left: &str, right: &str) -> bool {
     }
 }
 
-fn resolve_match(barcode: &String, index: usize) -> bool {
+fn resolve_match(barcode: &str, index: usize) -> bool {
     let mut resolution: Vec<char> = barcode.chars().collect();
     for (i, c) in barcode.chars().enumerate() {
         if i + index >= barcode.len() {

@@ -4,7 +4,7 @@ use std::io;
 fn main() {
     let mut buf = String::new();
 
-    if let Ok(_) = io::stdin().read_line(&mut buf) {
+    if io::stdin().read_line(&mut buf).is_ok() {
         println!(
             "The sum of every number reachable in at most three button presses is {}",
             solve_part_one(buf.trim())

@@ -13,7 +13,7 @@ fn main() {
     println!("A robot with this program can travel at max a total distance of {solution}");
 }
 
-fn solve_part_two(input: &String) -> i32 {
+fn solve_part_two(input: &str) -> i32 {
     let mut map: HashMap<char, usize> = HashMap::new();
     for c in input.trim().chars() {
         let c = map.entry(c).or_insert(0);
@@ -30,7 +30,7 @@ fn solve_part_two(input: &String) -> i32 {
     solve_part_one(&new_input)
 }
 
-fn solve_part_one(input: &String) -> i32 {
+fn solve_part_one(input: &str) -> i32 {
     let mut cur = 'r';
     let mut total = 0;
     for c in input.trim().chars() {

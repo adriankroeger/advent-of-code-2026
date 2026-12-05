@@ -32,7 +32,7 @@ fn main() {
     println!("The map contains {total_rotated} (rotated) squares.");
 }
 
-fn num_squares_of_size(rows: &Vec<Vec<u8>>, size: usize) -> u32 {
+fn num_squares_of_size(rows: &[Vec<u8>], size: usize) -> u32 {
     let mut offset_x = 0;
     let mut offset_y = 0;
 
@@ -60,7 +60,7 @@ fn num_squares_of_size(rows: &Vec<Vec<u8>>, size: usize) -> u32 {
     num_squares
 }
 
-fn num_rotated_squares_of_size(rows: &Vec<Vec<u8>>, size: usize) -> u32 {
+fn num_rotated_squares_of_size(rows: &[Vec<u8>], size: usize) -> u32 {
     let mut offset_x = 0usize;
     let mut offset_y = 0usize;
 
