@@ -12,16 +12,16 @@ pub fn solve(barcodes: Vec<String>) -> usize {
 fn find_pattern(barcode: &String) -> &str {
     let len = barcode.len();
     for i in 1..len {
-        if !check_equality_with_wildcard(&barcode[i..], &barcode[..len-i]) {
+        if !check_equality_with_wildcard(&barcode[i..], &barcode[..len - i]) {
             continue;
         }
-        
+
         if resolve_match(barcode, i) {
             return &barcode[..i];
         }
     }
-    
-    return &barcode
+
+    return &barcode;
 }
 
 fn check_equality_with_wildcard(left: &str, right: &str) -> bool {
@@ -40,7 +40,9 @@ fn check_equality_with_wildcard(left: &str, right: &str) -> bool {
 fn resolve_match(barcode: &String, index: usize) -> bool {
     let mut resolution: Vec<char> = barcode.chars().collect();
     for (i, c) in barcode.chars().enumerate() {
-        if i + index >= barcode.len() { break; }
+        if i + index >= barcode.len() {
+            break;
+        }
         if c == '?' && resolution[index + i] == '?' {
             resolution[index + i] = resolution[i];
         } else if c == '?' {
@@ -118,20 +120,37 @@ mod tests {
 
     #[test]
     fn it_checks_equality_without_wildcard() {
-        assert!(check_equality_with_wildcard(&String::from("hellorust"), &String::from("hellorust")));
-        assert!(!check_equality_with_wildcard(&String::from("hellorust"), &String::from("helloworld")));
+        assert!(check_equality_with_wildcard(
+            &String::from("hellorust"),
+            &String::from("hellorust")
+        ));
+        assert!(!check_equality_with_wildcard(
+            &String::from("hellorust"),
+            &String::from("helloworld")
+        ));
     }
 
     #[test]
     fn it_checks_equality_with_wildcard() {
-        assert!(check_equality_with_wildcard(&String::from("??bg?v??"), &String::from("bvbgbvbg")));
-        assert!(!check_equality_with_wildcard(&String::from("o??v???y"), &String::from("o??v??y")));
+        assert!(check_equality_with_wildcard(
+            &String::from("??bg?v??"),
+            &String::from("bvbgbvbg")
+        ));
+        assert!(!check_equality_with_wildcard(
+            &String::from("o??v???y"),
+            &String::from("o??v??y")
+        ));
     }
 
     #[test]
     fn it_checks_equality_with_only_wildcards() {
-        assert!(check_equality_with_wildcard(&String::from("?????"), &String::from("?????")));
-        assert!(!check_equality_with_wildcard(&String::from("?????"), &String::from("????")));
+        assert!(check_equality_with_wildcard(
+            &String::from("?????"),
+            &String::from("?????")
+        ));
+        assert!(!check_equality_with_wildcard(
+            &String::from("?????"),
+            &String::from("????")
+        ));
     }
-
 }

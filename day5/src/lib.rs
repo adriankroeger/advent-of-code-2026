@@ -1,5 +1,5 @@
-use std::collections::{HashSet, VecDeque};
 use regex::Regex;
+use std::collections::{HashSet, VecDeque};
 
 use Button::*;
 
@@ -19,32 +19,26 @@ fn parse(buttons_str: &str) -> Vec<Button> {
         .unwrap();
     for capture in re.captures_iter(buttons_str) {
         if let Some(m) = capture.name("append") {
-            let i: u32 = m.as_str()
-                .parse()
-                .unwrap();
+            let i: u32 = m.as_str().parse().unwrap();
             buttons.push(Append(i));
         } else if let Some(m) = capture.name("multiply") {
             let s = m.as_str().replace("*", "");
-            let i: u32 = s.parse()
-                .unwrap();
+            let i: u32 = s.parse().unwrap();
             buttons.push(Multiply(i));
         } else if let Some(m) = capture.name("divide") {
             let s = m.as_str().replace("/", "");
-            let i: u32 = s.parse()
-                .unwrap();
+            let i: u32 = s.parse().unwrap();
             buttons.push(Divide(i));
         } else if let Some(m) = capture.name("replace") {
-            let nums: Vec<u32> = m.as_str().split("->")
+            let nums: Vec<u32> = m
+                .as_str()
+                .split("->")
                 .map(|s| {
-                    let i: u32 = s.parse()
-                        .unwrap();
+                    let i: u32 = s.parse().unwrap();
                     i
                 })
                 .collect();
-            buttons.push(Replace(
-                *nums.get(0).unwrap(),
-                *nums.get(1).unwrap(),
-            ));
+            buttons.push(Replace(*nums.get(0).unwrap(), *nums.get(1).unwrap()));
         } else if let Some(_) = capture.name("octal") {
             buttons.push(Octal);
         } else if let Some(_) = capture.name("backspace") {
@@ -62,21 +56,19 @@ fn execute(display: u32, button: &Button) -> u32 {
             } else {
                 display * 10 + i
             }
-        },
+        }
         Multiply(i) => display * i,
         Divide(i) => display / i,
         Replace(l, r) => {
-            let s = display
-                .to_string()
-                .replace(&l.to_string(), &r.to_string());
+            let s = display.to_string().replace(&l.to_string(), &r.to_string());
 
             s.parse().unwrap()
-        },
+        }
         Octal => {
             let s = format!("{:o}", display);
 
             s.parse().unwrap()
-        },
+        }
         Backspace => display / 10,
     }
 }
@@ -84,11 +76,12 @@ fn execute(display: u32, button: &Button) -> u32 {
 fn bfs_max_depth(buttons: Vec<Button>, max_depth: Option<u32>) -> u32 {
     let mut numbers: HashSet<u32> = HashSet::new();
     let mut sum = 0;
-    let mut execution_query: VecDeque<(u32, u32, &Button)> = buttons.iter()
+    let mut execution_query: VecDeque<(u32, u32, &Button)> = buttons
+        .iter()
         .filter(|b| match b {
             Append(_) => true,
             Replace(l, r) => *l == 0 && *r != 0,
-            _ => false, 
+            _ => false,
         })
         .map(|b| (0, 1, b))
         .collect();

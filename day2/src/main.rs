@@ -46,11 +46,7 @@ fn distance(from: &char, to: &char) -> i32 {
     let s_to = to_scalar(to);
 
     let diff = s_to - s_from;
-    if diff < 1 {
-        6 + diff
-    } else {
-        diff
-    }
+    if diff < 1 { 6 + diff } else { diff }
 }
 
 fn to_scalar(color: &char) -> i32 {

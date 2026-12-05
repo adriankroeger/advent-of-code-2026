@@ -1,17 +1,19 @@
-use std::io;
 use std::collections::HashMap;
+use std::io;
 
 fn main() {
     let mut map: HashMap<u32, u32> = HashMap::new();
 
     let mut buf = String::new();
-    while let Ok(n) = io::stdin().read_line(&mut buf) && n > 0 {
+    while let Ok(n) = io::stdin().read_line(&mut buf)
+        && n > 0
+    {
         let id: u32 = match buf.trim().parse() {
             Ok(i) => i,
             Err(_) => {
                 buf.clear();
-                continue
-            },
+                continue;
+            }
         };
 
         let count = map.entry(id).or_insert(0);
